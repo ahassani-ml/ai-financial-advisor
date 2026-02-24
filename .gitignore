@@ -4,6 +4,8 @@ out/
 
 # Dependencies
 node_modules/
+*.pkl
+Data/*.pkl
 
 # Debug logs
 *.log
