@@ -69,8 +69,8 @@ export default function ChatInterface({ context, initialMessage, apiUrl }) {
           <i className="bi bi-robot"></i>
         </div>
         <div className="ms-2">
-          <h6 className="m-0 fw-bold">Assistant IA</h6>
-          <small className="text-secondary">Expert Financier</small>
+          <h6 className="m-0 fw-bold">AI Assistant</h6>
+          <small className="text-secondary">Financial Expert</small>
         </div>
       </div>
 
@@ -105,7 +105,7 @@ export default function ChatInterface({ context, initialMessage, apiUrl }) {
         <input
           type="text"
           className="form-control custom-input"
-          placeholder="Posez votre question..."
+          placeholder="Chat with AI..."
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && sendMessage()}

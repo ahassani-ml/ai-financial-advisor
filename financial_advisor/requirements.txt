@@ -1,0 +1,21 @@
+# Web Framework & Middleware
+Django
+django-cors-headers
+
+# Data Manipulation & Math
+numpy
+pandas
+
+# Machine Learning & Preprocessing
+scikit-learn
+joblib
+tensorflow
+
+# PyCaret and Optional Model Dependencies
+pycaret[models]
+xgboost
+lightgbm
+catboost
+
+# AI & LLM Integration
+groq
