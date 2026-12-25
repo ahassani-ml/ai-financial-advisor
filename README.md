@@ -23,8 +23,6 @@ This is a student project, not professional financial advice.
 | `ui.py` | Earlier Streamlit version; needs a `savings_model.h5` that is not in the repository |
 | `simple-lesion-classifier-oversampling-method.ipynb` | A separate skin lesion image classifier, unrelated to this app |
 
-The front end also has [its own repository](https://github.com/DOWNLOAD-it/ai-financial-advisor-frontend).
-
 ## Run it
 
 ### 1. Create the models
