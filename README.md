@@ -1,63 +1,58 @@
-# AI Financial Advisor 🤖💰
+# AI financial advisor
 
-A powerful full-stack application leveraging **Machine Learning** and **Large Language Models** to provide personalized financial advice. This project features a **Django backend** handling AI logic and a **Next.js frontend** for a modern, interactive user interface.
+Web app that looks at a monthly budget, estimates how much could be saved in each spending category, and explains the result in a chat. A Django API runs the prediction models and calls a language model through Groq; a Next.js page shows the dashboard.
 
----
+## How it works
 
-## 🌟 Key Features
+1. You enter your income, profile and spending in MAD, INR or USD.
+2. One regression model per category (groceries, transport, eating out, entertainment, utilities, healthcare, education, other) predicts the possible savings.
+3. `llama-3.1-8b-instant`, hosted by Groq, turns the numbers into advice and answers follow-up questions.
 
-- **Predictive Modeling:** Analyzes financial data using trained ML models (Keras & Joblib).  
-- **AI Chatbot Integration:** High-speed, intelligent financial advisory powered by Groq.  
-- **Data Analysis:** Includes a dedicated EDA (Exploratory Data Analysis) module with Jupyter notebooks.  
-- **Full-Stack Architecture:** Separate backend (REST API) and frontend (React/Next.js) for scalability.
+The models were chosen with PyCaret on `Data/data.csv` (20,000 budgets, 80/20 split). Most ended up as ridge regression, with R² between 0.60 and 0.75 depending on the category.
 
----
+This is a student project, not professional financial advice.
 
-## 📂 Project Structure
+## Structure
 
-financial_advisor/      # Django Backend (API, ML Models, Logic)  
-ai-financial-advisor/   # Next.js Frontend (UI, React Components)  
-Data/                   # Datasets & Jupyter Notebooks (EDA)
+| Path | Content |
+|---|---|
+| `financial_advisor/` | Django API: `POST /api/predict/` and `POST /api/chat/` |
+| `ai-financial-advisor/` | Next.js front end |
+| `Data/` | Dataset, exploration and model training notebooks |
+| `index.html` | Single-file version of the front end |
+| `ui.py` | Earlier Streamlit version; needs a `savings_model.h5` that is not in the repository |
+| `simple-lesion-classifier-oversampling-method.ipynb` | A separate skin lesion image classifier, unrelated to this app |
 
----
+The front end also has [its own repository](https://github.com/DOWNLOAD-it/ai-financial-advisor-frontend).
 
-## 🚀 Getting Started
+## Run it
 
-Follow these steps to run the project locally.
+### 1. Create the models
 
-### 1. Backend Setup (Django)
+The trained models are too large for the repository, so train them once. Run `Data/Models.ipynb`, then copy the eight `pycaret_model_*.pkl` files it creates, with `scaler.joblib` and `encoder.joblib`, into `financial_advisor/saved_models/`. The predictions fail without them.
 
+### 2. Start the API
+
+```bash
 cd financial_advisor
-
-# Install Python dependencies
-pip install -r requirements.txt 
-
-# Run database migrations
-python manage.py migrate
-
-# Start the Django server
+pip install -r requirements.txt python-dotenv
 python manage.py runserver
+```
 
-> The backend will be running at http://127.0.0.1:8000
+Create a `.env` file in `financial_advisor/` with your [Groq](https://console.groq.com) key, and never commit it:
 
-### 2. Frontend Setup (Next.js)
+```env
+GROQ_API_KEY=your_key_here
+```
 
+The API runs at http://127.0.0.1:8000.
+
+### 3. Start the front end
+
+```bash
 cd ai-financial-advisor
-
-# Install Node.js dependencies
 npm install
-
-# Start the development server
 npm run dev
+```
 
-> The frontend will be available at http://localhost:3000
-
----
-
-## 🛠️ Configuration & Secrets
-
-Create a `.env` file inside the `financial_advisor/` folder and add your Groq API key:
-
-GROQ_API_KEY=your_actual_api_key_here
-
-> **Important:** Do **not** commit this `.env` file to your GitHub repository.
+Open http://localhost:3000.
